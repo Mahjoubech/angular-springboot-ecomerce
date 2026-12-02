@@ -7,17 +7,24 @@ import com.example.backend.model.dto.request.ClientRequestDto;
 import com.example.backend.model.dto.response.AuthResponseDto;
 import com.example.backend.model.dto.response.detail.ClientResponseDetailDto;
 import com.example.backend.model.entity.Client;
+import com.example.backend.model.entity.RolesEntity;
+import com.example.backend.model.enums.Role;
 import com.example.backend.repository.ClientRepository;
+import com.example.backend.repository.RolesRepository;
 import com.example.backend.service.AuthService;
 import lombok.RequiredArgsConstructor;
 //import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
     private final ClientRepository clientRepository;
+    private final RolesRepository rolesRepository;
     private final ClientMapper clientMapper;
+
+    @Transactional
     @Override
     public ClientResponseDetailDto registerClient(ClientRequestDto clientRequestDto) {
      if(clientRepository.findByEmail(clientRequestDto.getEmail()).isPresent()){
@@ -41,6 +48,9 @@ public class AuthServiceImpl implements AuthService {
 //     String hashedPassword = BCrypt.hashpw(password, salt);
 //     clientRequestDto.setPassword(hashedPassword);
      Client client = clientMapper.toEntity(clientRequestDto);
+     RolesEntity clientRole = rolesRepository.findByName(Role.CLIENT)
+             .orElseThrow(() -> new IllegalStateException("CLIENT role was not initialized"));
+     client.setRole(clientRole);
      return clientMapper.toClientDetail(clientRepository.save(client));
 }
 

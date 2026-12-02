@@ -34,7 +34,6 @@ public abstract class User extends BaseEntity {
     @JoinColumn(name="role_id")
     private RolesEntity role;
 
-
 //    @Override
 //    public Collection<? extends GrantedAuthority> getAuthorities(){
 //        Set<GrantedAuthority> authorities = new HashSet<>();
