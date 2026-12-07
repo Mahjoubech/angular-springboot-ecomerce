@@ -78,5 +78,11 @@ public class AuthServiceImpl implements AuthService {
         }
         return clientMapper.toClientBasic(client);
     }
-
+     @Override
+    @Transactional
+    public ClientResponseDetailDto profileClient(String email) {
+        Client client = clientRepository.findByEmail(email)
+                .orElseThrow(() -> new InvalidCredentialsException("Invalid email"));
+        return clientMapper.toClientDetail(client);
+    }
 }

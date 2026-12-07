@@ -29,4 +29,8 @@ public class AuthController {
     public ResponseEntity<ClientResponseBasicDto> loginClient(@Valid @RequestBody LoginRequestDto requestDto){
         return ResponseEntity.ok(authService.loginClient(requestDto));
     }
+    @GetMapping("/profile")
+    public ResponseEntity<ClientResponseDetailDto> profileClient(@RequestParam String email){
+        return ResponseEntity.ok(authService.profileClient(email));
+    }
 }

@@ -8,4 +8,5 @@ import com.example.backend.model.dto.response.detail.ClientResponseDetailDto;
 public interface AuthService {
     ClientResponseDetailDto registerClient(ClientRequestDto clientRequestDto);
     ClientResponseBasicDto loginClient(LoginRequestDto loginRequestDto);
+    ClientResponseDetailDto profileClient(String email);
 }
